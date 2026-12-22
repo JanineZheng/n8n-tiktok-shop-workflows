@@ -1,17 +1,18 @@
 # n8n TikTok Shop Automation Workflows (Official API via LINGTU AI)
 
-Official, production-ready n8n workflow templates for multi-account **TikTok Shop** commerce video & **1–15 image photo carousel** scheduling, **TikTok video comment auto-reply**, and **affiliate order & shop analytics pipelines** using **LINGTU AI OpenAPI 3.1 (v1.14.0)** — zero browser scraping, zero device farms, and **0 publishing credits**.
+Official, production-ready n8n workflow templates for multi-account **TikTok Shop** commerce video & **1–15 image photo carousel** scheduling, **AI copywriting & compliance guardrails (Google Sheets + OpenAI + Slack)**, **TikTok video comment auto-reply**, and **affiliate order & shop analytics pipelines** using **LINGTU AI OpenAPI 3.1 (v1.14.0)** — zero browser scraping, zero device farms, and **0 publishing credits**.
 
-**Português (Brasil):** Templates oficiais de automação n8n para **TikTok Shop Brasil** e **Europa (13 países incl. Portugal)** via OpenAPI 3.1 da LINGTU AI — agendamento em lote de vídeos com carrinho e carrosséis de 1–15 fotos no fuso `America/Sao_Paulo`, resposta automática a comentários e pipeline de pedidos de afiliados com **0 créditos para publicar**.
+**Português (Brasil):** Templates oficiais de automação n8n para **TikTok Shop Brasil** e **Europa (13 países incl. Portugal)** via OpenAPI 3.1 da LINGTU AI — agendamento em lote de vídeos com carrinho e carrosséis de 1–15 fotos no fuso `America/Sao_Paulo`, geração de legendas com IA + Google Sheets + Slack, resposta automática a comentários e pipeline de pedidos de afiliados com **0 créditos para publicar**.
 
 ## Included Templates (1-Click Import into n8n)
 
 | Template | Use Case | Workflow File / Direct Import URL (`n8n → Import from URL`) |
 | :--- | :--- | :--- |
-| **1. Commerce Video Bulk Scheduler** | Verify authorized creators → Lookup shop products → Presign & confirm binary upload → Schedule shoppable video → Poll final status | `workflows/tiktok-shop-bulk-video-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-bulk-video-workflow.json |
-| **2. 1–15 Image Photo Carousel Scheduler** | Verify photo-enabled creator → Schedule multi-image TikTok Shop photo post with product anchor (no video pre-check wait) → Poll status | `workflows/tiktok-shop-photo-carousel-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-photo-carousel-workflow.json |
-| **3. TikTok Comment Monitor & Auto-Reply** | Verify `TIKTOK_BUSINESS_ACCOUNT_API` creator → Poll latest comments → Filter unanswered buyer questions (`price`, `link`, `size`, `shipping`, `frete`, `cupom`) → Auto-reply & like | `workflows/tiktok-comment-auto-reply-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-comment-auto-reply-workflow.json |
-| **4. Affiliate Orders & Shop Analytics Pipeline** | List authorized shops → Extract creator-scoped affiliate orders (`nextPageToken`) → Pull daily shop performance → Normalize `commissionRate / 100` for Sheets / SQL / BI | `workflows/tiktok-shop-affiliate-data-pipeline-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-affiliate-data-pipeline-workflow.json |
+| **1. AI-Powered Video & 1–15 Photo Publisher (Google Sheets + OpenAI + Slack)** | Scheduled `CampaignQueue` reader → OpenAI `gpt-4o-mini` structured localization & compliance scoring → JS guardrails → Auto-sync affiliate showcase → Dual-format router (1–15 photo carousel vs. hash-deduplicated MP4 video) → Async poll → Sheet writeback & Slack alerts | `workflows/ai-tiktok-shop-sheets-publisher-workflow.json` · https://ailingtu.com/templates/n8n/ai-tiktok-shop-sheets-publisher-workflow.json |
+| **2. Commerce Video Bulk Scheduler** | Verify authorized creators → Lookup shop products → Presign & confirm binary upload → Schedule shoppable video → Poll final status | `workflows/tiktok-shop-bulk-video-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-bulk-video-workflow.json |
+| **3. 1–15 Image Photo Carousel Scheduler** | Verify photo-enabled creator → Schedule multi-image TikTok Shop photo post with product anchor (no video pre-check wait) → Poll status | `workflows/tiktok-shop-photo-carousel-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-photo-carousel-workflow.json |
+| **4. TikTok Comment Monitor & Auto-Reply** | Verify `TIKTOK_BUSINESS_ACCOUNT_API` creator → Poll latest comments → Filter unanswered buyer questions (`price`, `link`, `size`, `shipping`, `frete`, `cupom`) → Auto-reply & like | `workflows/tiktok-comment-auto-reply-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-comment-auto-reply-workflow.json |
+| **5. Affiliate Orders & Shop Analytics Pipeline** | List authorized shops → Extract creator-scoped affiliate orders (`nextPageToken`) → Pull daily shop performance → Normalize `commissionRate / 100` for Sheets / SQL / BI | `workflows/tiktok-shop-affiliate-data-pipeline-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-affiliate-data-pipeline-workflow.json |
 
 ## Quickstart (3 Steps)
 
@@ -34,9 +35,10 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 ## Official Resources & Support
 
 - **n8n Automation Blueprint**: [English](https://ailingtu.com/en/guides/n8n-tiktok-shop-automation-blueprint) | [Português (Brasil)](https://ailingtu.com/pt/guides/n8n-tiktok-shop-automation-blueprint)
-- **TikTok Comment API Guide**: [English](https://ailingtu.com/en/guides/tiktok-comment-api-read-and-auto-reply) | [Português](https://ailingtu.com/pt/guides/tiktok-comment-api-read-and-auto-reply)
-- **Showcase & Product Anchor API Guide**: [English](https://ailingtu.com/en/guides/tiktok-shop-showcase-product-anchor-api) | [Português](https://ailingtu.com/pt/guides/tiktok-shop-showcase-product-anchor-api)
-- **Affiliate Data Pipeline REST API Guide**: [English](https://ailingtu.com/en/guides/tiktok-shop-affiliate-data-pipeline-rest-api) | [Português](https://ailingtu.com/pt/guides/tiktok-shop-affiliate-data-pipeline-rest-api)
+- **TikTok Comment API Guide**: [English](https://ailingtu.com/en/guides/tiktok-comment-api-read-and-auto-reply) | [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-comment-api-read-and-auto-reply)
+- **Showcase & Product Anchor API Guide**: [English](https://ailingtu.com/en/guides/tiktok-shop-showcase-product-anchor-api) | [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-shop-showcase-product-anchor-api)
+- **Affiliate Data Pipeline REST API Guide**: [English](https://ailingtu.com/en/guides/tiktok-shop-affiliate-data-pipeline-rest-api) | [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-shop-affiliate-data-pipeline-rest-api)
+- **TikTok Shop Brazil 2026 Costs & Fees FAQ**: [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-shop-brazil-commission-and-pricing-faq) | [English](https://ailingtu.com/en/guides/tiktok-shop-brazil-commission-and-pricing-faq)
 - **Trilingual OpenAPI 3.1 Docs**: [EN](https://ailingtu.com/en/openapi) | [PT-BR](https://ailingtu.com/pt/openapi) | [中文](https://ailingtu.com/openapi)
 - **AI Coding Agent Skill (`SKILL.md`)**: https://ailingtu.com/SKILL.md
 - **Official API Compliance & Trust Center**: https://ailingtu.com/en/trust
