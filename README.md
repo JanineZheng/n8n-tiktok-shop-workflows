@@ -13,6 +13,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 | **3. 1–15 Image Photo Carousel Scheduler** | Verify photo-enabled creator → Schedule multi-image TikTok Shop photo post with product anchor (no video pre-check wait) → Poll status | `workflows/tiktok-shop-photo-carousel-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-photo-carousel-workflow.json |
 | **4. TikTok Comment Monitor & Auto-Reply** | Verify `TIKTOK_BUSINESS_ACCOUNT_API` creator → Poll latest comments → Filter unanswered buyer questions (`price`, `link`, `size`, `shipping`, `frete`, `cupom`) → Auto-reply & like | `workflows/tiktok-comment-auto-reply-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-comment-auto-reply-workflow.json |
 | **5. Affiliate Orders & Shop Analytics Pipeline** | List authorized shops → Extract creator-scoped affiliate orders (`nextPageToken`) → Pull daily shop performance → Normalize `commissionRate / 100` for Sheets / SQL / BI | `workflows/tiktok-shop-affiliate-data-pipeline-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-affiliate-data-pipeline-workflow.json |
+| **6. Spark Ads Authorization Code Automation** | Verify creator → List published shop posts (`platformPostId`) → Generate Spark Ads `authCode` (`7/30/60/365` days) → Check `authCodeStatus` & UTC+0 expiry → Auto-extend active codes before expiry | `workflows/tiktok-spark-ads-auth-code-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-spark-ads-auth-code-workflow.json |
 
 ## Quickstart (3 Steps)
 
@@ -31,6 +32,12 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 - `POST /openapi/creatorPost/create` & `GET /openapi/creatorPost/detail` — Schedule TikTok Shop commerce videos or 1–15 image photo posts (`MULTI_PHOTO_ONE_ANCHOR`) and poll final status
 - `GET /openapi/tiktok/comment/pageList`, `POST /openapi/tiktok/comment/reply/create`, `POST /openapi/tiktok/comment/like` — Read, auto-reply, and moderate TikTok Business video comments
 - `POST /openapi/tiktokshop/creatorAccount/affiliateOrders/search` & `GET /openapi/tiktokshop/analytics/getShopPerformance` — Build custom TikTok Shop affiliate & shop data pipelines
+- `POST /openapi/tiktok/sparkAds/authorize/setting`, `GET /openapi/tiktok/sparkAds/authorize/status` & `POST /openapi/tiktok/sparkAds/authorize/extend` — Automate Spark Ads authorization code generation, status checks, and proactive renewal
+
+## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.14.0)
+
+- **English**: [TikTok Shop Affiliate Data Pipeline & Spark Ads Code Workflow (OpenAPI 3.1 + n8n)](docs/en-affiliate-spark-ads-pipeline.md)
+- **Português (Brasil)**: [Pipeline de Pedidos de Afiliados e Códigos Spark Ads no TikTok Shop Brasil (OpenAPI 3.1 + n8n)](docs/pt-br-affiliate-spark-ads-pipeline.md)
 
 ## Official Resources & Support
 

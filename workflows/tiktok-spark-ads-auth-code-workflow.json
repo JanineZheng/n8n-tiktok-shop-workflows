@@ -1,0 +1,306 @@
+{
+  "name": "LINGTU AI — TikTok Spark Ads Authorization Code Automation (OpenAPI v1.14.0)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## LINGTU AI — Official TikTok Spark Ads Authorization Code Automation (OpenAPI v1.14.0)\n\n**What this workflow does:**\n- Verifies authorized TikTok Shop creators via `GET /openapi/creatorAccount/pageList`\n- Lists published commerce posts (`status=SUCCESS`) via `GET /openapi/creatorPost/pageList` to obtain `platformPostId` (`itemId`)\n- Enables Spark Ads ad authorization and generates an `authCode` (`authorizationDays`: `7`, `30`, `60`, or `365`) via `POST /openapi/tiktok/sparkAds/authorize/setting`\n- Audits live `authCodeStatus` (`NOT_USED` / `IN_USE` / `EXPIRED`) and UTC+0 `authCodeEndTime` via `GET /openapi/tiktok/sparkAds/authorize/status`\n- Extends active codes before expiry via `POST /openapi/tiktok/sparkAds/authorize/extend`\n\n**Timeout Safety:**\n- Always verify HTTP `2xx` + JSON `code === 0`. On network timeout, call `GET /openapi/tiktok/sparkAds/authorize/status` first to inspect current state before retrying.\n\n**Setup (3 steps):**\n1. Create a Header Auth credential named `LINGTU AI API Key` with header `x-api-key` and your server-side API key (`https://app.ailingtu.com/manage/api-keys`).\n2. Fill in `creatorId`, `itemId`, and `authorizationDays` (`7`, `30`, `60`, or `365`) in `Set Spark Ads Inputs`.\n3. Connect the final node to Slack, Google Sheets, or your TikTok Ads Manager pipeline.\n\n**Official Docs:** https://ailingtu.com/en/guides/tiktok-spark-ads-authorization-code-automation | https://ailingtu.com/en/openapi",
+        "height": 420,
+        "width": 660,
+        "color": 4
+      },
+      "id": "spark-note-01",
+      "name": "Workflow Overview & Guardrails",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 120]
+    },
+    {
+      "parameters": {},
+      "id": "spark-trigger-01",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 620]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "creator-id",
+              "name": "creatorId",
+              "value": "2077242233106595840",
+              "type": "string"
+            },
+            {
+              "id": "item-id",
+              "name": "itemId",
+              "value": "7300000000000000000",
+              "type": "string"
+            },
+            {
+              "id": "auth-days",
+              "name": "authorizationDays",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "renew-threshold-days",
+              "name": "renewThresholdDays",
+              "value": 7,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "spark-inputs-02",
+      "name": "Set Spark Ads Inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 620]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/creatorAccount/pageList",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "pageSize",
+              "value": "20"
+            },
+            {
+              "name": "pageNumber",
+              "value": "1"
+            },
+            {
+              "name": "valid",
+              "value": "true"
+            },
+            {
+              "name": "authSource",
+              "value": "TIKTOK_SHOP_CREATOR"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "spark-creator-03",
+      "name": "1. Verify Authorized Creator",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 620],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "LINGTU AI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/creatorPost/pageList",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "pageSize",
+              "value": "20"
+            },
+            {
+              "name": "pageNumber",
+              "value": "1"
+            },
+            {
+              "name": "platform",
+              "value": "TIKTOK_SHOP"
+            },
+            {
+              "name": "status",
+              "value": "SUCCESS"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "spark-posts-04",
+      "name": "2. List Published Shop Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 620],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "LINGTU AI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ailingtu.com/openapi/tiktok/sparkAds/authorize/setting",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"creatorId\": \"{{ $('Set Spark Ads Inputs').item.json.creatorId }}\",\n  \"itemId\": \"{{ $('Set Spark Ads Inputs').item.json.itemId }}\",\n  \"isAdPromotable\": true,\n  \"authorizationDays\": {{ $('Set Spark Ads Inputs').item.json.authorizationDays }}\n}",
+        "options": {}
+      },
+      "id": "spark-enable-05",
+      "name": "3. Enable Spark Ads & Generate Code",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 620],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "LINGTU AI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/tiktok/sparkAds/authorize/status",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "creatorId",
+              "value": "={{ $('Set Spark Ads Inputs').item.json.creatorId }}"
+            },
+            {
+              "name": "itemId",
+              "value": "={{ $('Set Spark Ads Inputs').item.json.itemId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "spark-status-06",
+      "name": "4. Check Spark Ads Code Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1440, 620],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "LINGTU AI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const resp = $input.first().json || {};\nconst data = resp.data || {};\nconst inputs = $('Set Spark Ads Inputs').first().json;\nconst endStr = data.authCodeEndTime;\nlet daysRemaining = null;\nif (endStr) {\n  const endMs = Date.parse(endStr.replace(' ', 'T') + 'Z');\n  if (!Number.isNaN(endMs)) {\n    daysRemaining = Math.floor((endMs - Date.now()) / (1000 * 60 * 60 * 24));\n  }\n}\nconst shouldExtend =\n  data.authCodeStatus === 'IN_USE' &&\n  daysRemaining !== null &&\n  daysRemaining <= Number(inputs.renewThresholdDays || 7);\nreturn [{\n  json: {\n    creatorId: inputs.creatorId,\n    itemId: data.itemId || inputs.itemId,\n    authCode: data.authCode || null,\n    authCodeStatus: data.authCodeStatus || null,\n    authCodeStartTime: data.authCodeStartTime || null,\n    authCodeEndTime: endStr || null,\n    daysRemaining,\n    shouldExtend,\n    authorizationDays: inputs.authorizationDays,\n  }\n}];"
+      },
+      "id": "spark-eval-07",
+      "name": "5. Evaluate Expiry Window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1700, 620]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-extend",
+              "leftValue": "={{ $json.shouldExtend }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "spark-if-08",
+      "name": "6. Needs Renewal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1940, 620]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ailingtu.com/openapi/tiktok/sparkAds/authorize/extend",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"creatorId\": \"{{ $json.creatorId }}\",\n  \"itemId\": \"{{ $json.itemId }}\",\n  \"authorizationDays\": {{ $json.authorizationDays }}\n}",
+        "options": {}
+      },
+      "id": "spark-extend-09",
+      "name": "7. Extend Active Spark Ads Code",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2200, 520],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "LINGTU AI API Key"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Set Spark Ads Inputs", "type": "main", "index": 0 }]]
+    },
+    "Set Spark Ads Inputs": {
+      "main": [[{ "node": "1. Verify Authorized Creator", "type": "main", "index": 0 }]]
+    },
+    "1. Verify Authorized Creator": {
+      "main": [[{ "node": "2. List Published Shop Posts", "type": "main", "index": 0 }]]
+    },
+    "2. List Published Shop Posts": {
+      "main": [[{ "node": "3. Enable Spark Ads & Generate Code", "type": "main", "index": 0 }]]
+    },
+    "3. Enable Spark Ads & Generate Code": {
+      "main": [[{ "node": "4. Check Spark Ads Code Status", "type": "main", "index": 0 }]]
+    },
+    "4. Check Spark Ads Code Status": {
+      "main": [[{ "node": "5. Evaluate Expiry Window", "type": "main", "index": 0 }]]
+    },
+    "5. Evaluate Expiry Window": {
+      "main": [[{ "node": "6. Needs Renewal?", "type": "main", "index": 0 }]]
+    },
+    "6. Needs Renewal?": {
+      "main": [[{ "node": "7. Extend Active Spark Ads Code", "type": "main", "index": 0 }], []]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1.14.0",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "openApiVersion": "1.14.0",
+    "source": "https://ailingtu.com/en/guides/tiktok-spark-ads-authorization-code-automation"
+  },
+  "tags": [
+    { "name": "TikTok Shop" },
+    { "name": "Spark Ads" },
+    { "name": "LINGTU AI" }
+  ]
+}
