@@ -37,6 +37,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 ## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.14.0)
 
 - **English**: [TikTok Shop Affiliate Data Pipeline & Spark Ads Code Workflow (OpenAPI 3.1 + n8n)](docs/en-affiliate-spark-ads-pipeline.md)
+- **English (2027 US Photo Mode)**: [2027 US TikTok Shop Photo Mode Automation: 1–15 Image Shoppable Carousels (OpenAPI 3.1 + n8n)](docs/en-us-tiktok-shop-photo-mode-2027.md)
 - **Português (Brasil)**: [Pipeline de Pedidos de Afiliados e Códigos Spark Ads no TikTok Shop Brasil (OpenAPI 3.1 + n8n)](docs/pt-br-affiliate-spark-ads-pipeline.md)
 
 ## Official Resources & Support
