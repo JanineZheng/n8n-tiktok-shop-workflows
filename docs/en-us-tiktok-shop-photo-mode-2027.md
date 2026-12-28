@@ -119,8 +119,11 @@ curl -sS -G "https://api.ailingtu.com/openapi/creatorPost/detail" \
 
 ## Official 2027 US Resources
 
+- **Free 2027 US Photo Carousel Planner & OpenAPI JSON Generator (No Login)**: https://ailingtu.com/en/tools/tiktok-photo-carousel-planner
 - **2027 US TikTok Shop Photo Mode Playbook**: https://ailingtu.com/en/guides/tiktok-shop-us-photo-mode-2027-strategy
+- **Photo Mode vs. Video 2027 Decision Matrix**: https://ailingtu.com/en/guides/tiktok-shop-photo-mode-vs-video-2027
 - **Best TikTok Shop Photo Post Schedulers (2027 US Guide)**: https://ailingtu.com/en/compare/best-tiktok-shop-photo-post-schedulers
+- **Verified OpenAPI v1.15.0 cURL Cheat Sheet (GitHub Gist)**: https://gist.github.com/JanineZheng/fe4ff77b829329a5d6b7576fab4ed7b4
 - **Free US Product Anchor Title Checker (≤30 chars)**: https://ailingtu.com/en/tools/tiktok-title-checker
 - **Free US Eastern/Pacific Posting Time Planner**: https://ailingtu.com/en/tools/tiktok-posting-time-planner
 - **Full OpenAPI 3.1 Docs (53 Endpoints)**: https://ailingtu.com/en/openapi

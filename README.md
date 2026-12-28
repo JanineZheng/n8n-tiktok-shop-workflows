@@ -1,6 +1,6 @@
 # n8n TikTok Shop Automation Workflows (Official API via LINGTU AI)
 
-Official, production-ready n8n workflow templates for multi-account **TikTok Shop** commerce video & **1–15 image photo carousel** scheduling, **AI copywriting & compliance guardrails (Google Sheets + OpenAI + Slack)**, **TikTok video comment auto-reply**, and **affiliate order & shop analytics pipelines** using **LINGTU AI OpenAPI 3.1 (v1.14.0)** — zero browser scraping, zero device farms, and **0 publishing credits**.
+Official, production-ready n8n workflow templates for multi-account **TikTok Shop** commerce video & **1–15 image photo carousel** scheduling, **AI copywriting & compliance guardrails (Google Sheets + OpenAI + Slack)**, **TikTok video comment auto-reply**, **Spark Ads authorization codes**, and **affiliate order & shop analytics pipelines** using **LINGTU AI OpenAPI 3.1 (v1.15.0)** — zero browser scraping, zero device farms, and **0 publishing credits**.
 
 **Português (Brasil):** Templates oficiais de automação n8n para **TikTok Shop Brasil** e **Europa (13 países incl. Portugal)** via OpenAPI 3.1 da LINGTU AI — agendamento em lote de vídeos com carrinho e carrosséis de 1–15 fotos no fuso `America/Sao_Paulo`, geração de legendas com IA + Google Sheets + Slack, resposta automática a comentários e pipeline de pedidos de afiliados com **0 créditos para publicar**.
 
@@ -24,9 +24,9 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
    - Header Name: `x-api-key`
    - Header Value: `<YOUR_LINGTU_API_KEY>` *(never commit keys to git or expose them client-side)*
 
-## Verified OpenAPI v1.14.0 Endpoints Covered (52 Total Endpoints · 22 Global Markets)
+## Verified OpenAPI v1.15.0 Endpoints Covered (53 Total Endpoints · 22 Global Markets)
 
-- `GET /openapi/creatorAccount/pageList` — List authorized TikTok Shop & TikTok Business creator accounts
+- `GET /openapi/creatorAccount/pageList` & `GET /openapi/creatorAccount/authorizeStatus` *(v1.15.0)* — List authorized TikTok Shop & TikTok Business creator accounts and poll concurrent Business OAuth `state` tokens directly
 - `GET /openapi/tiktokshop/creatorAccount/product/listByShop` & `POST /openapi/tiktokshop/creatorAccount/product/addToShowcase` — Query shop products & sync creator showcases (1–20 SKUs by ID or product link)
 - `POST /openapi/file/presign` → `PUT` → `POST /openapi/file/confirm` — Hash-deduplicated presigned media uploads
 - `POST /openapi/creatorPost/create` & `GET /openapi/creatorPost/detail` — Schedule TikTok Shop commerce videos or 1–15 image photo posts (`MULTI_PHOTO_ONE_ANCHOR`) and poll final status
@@ -34,7 +34,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 - `POST /openapi/tiktokshop/creatorAccount/affiliateOrders/search` & `GET /openapi/tiktokshop/analytics/getShopPerformance` — Build custom TikTok Shop affiliate & shop data pipelines
 - `POST /openapi/tiktok/sparkAds/authorize/setting`, `GET /openapi/tiktok/sparkAds/authorize/status` & `POST /openapi/tiktok/sparkAds/authorize/extend` — Automate Spark Ads authorization code generation, status checks, and proactive renewal
 
-## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.14.0)
+## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.15.0)
 
 - **English**: [TikTok Shop Affiliate Data Pipeline & Spark Ads Code Workflow (OpenAPI 3.1 + n8n)](docs/en-affiliate-spark-ads-pipeline.md)
 - **English (2027 US Photo Mode)**: [2027 US TikTok Shop Photo Mode Automation: 1–15 Image Shoppable Carousels (OpenAPI 3.1 + n8n)](docs/en-us-tiktok-shop-photo-mode-2027.md)
@@ -42,6 +42,10 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 
 ## Official Resources & Support
 
+- **Free 2027 Photo Carousel Planner & OpenAPI JSON Generator (No Login)**: [English](https://ailingtu.com/en/tools/tiktok-photo-carousel-planner) | [Português (Brasil)](https://ailingtu.com/pt/tools/tiktok-photo-carousel-planner)
+- **Free TikTok Shop Profit, SFP Fee & ROAS Calculator (US / BRL / UK)**: [English](https://ailingtu.com/en/tools/tiktok-shop-profit-calculator) | [Português (Brasil)](https://ailingtu.com/pt/tools/tiktok-shop-profit-calculator)
+- **2027 US Photo Mode Playbook & Photo vs. Video Decision Matrix**: [Strategy](https://ailingtu.com/en/guides/tiktok-shop-us-photo-mode-2027-strategy) | [Photo vs. Video](https://ailingtu.com/en/guides/tiktok-shop-photo-mode-vs-video-2027)
+- **Verified OpenAPI v1.15.0 cURL Cheat Sheet (GitHub Gist)**: https://gist.github.com/JanineZheng/fe4ff77b829329a5d6b7576fab4ed7b4
 - **n8n Automation Blueprint**: [English](https://ailingtu.com/en/guides/n8n-tiktok-shop-automation-blueprint) | [Português (Brasil)](https://ailingtu.com/pt/guides/n8n-tiktok-shop-automation-blueprint)
 - **TikTok Comment API Guide**: [English](https://ailingtu.com/en/guides/tiktok-comment-api-read-and-auto-reply) | [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-comment-api-read-and-auto-reply)
 - **Showcase & Product Anchor API Guide**: [English](https://ailingtu.com/en/guides/tiktok-shop-showcase-product-anchor-api) | [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-shop-showcase-product-anchor-api)
