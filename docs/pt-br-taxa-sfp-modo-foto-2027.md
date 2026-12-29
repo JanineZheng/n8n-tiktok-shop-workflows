@@ -6,30 +6,31 @@
 
 ## 1. Por que a Taxa de Serviço SFP altera completamente a margem no TikTok Shop Brasil
 
-No TikTok Shop Brasil, lojas inscritas no **Shipping Fee Program (SFP)** pagam uma **taxa percentual adicional de serviço** além da comissão base da plataforma para cofinanciar cupons de frete grátis ao comprador. Na prática, o custo real por pedido em reais (BRL) segue esta fórmula:
+No TikTok Shop Brasil, a cobrança padrão da plataforma segue faixas por preço do item (**abaixo de R$ 50: 10% + R$ 4/item**; **a partir de R$ 50: 6% + R$ 6/item**). Lojas inscritas no **Shipping Fee Program (SFP)** pagam ainda **6% de taxa de serviço com teto de R$ 50 por item** (por exemplo, em um item de R$ 1.000, o SFP fica limitado a R$ 50 em vez de R$ 60). Na prática, o custo real por pedido em reais (BRL) segue esta fórmula:
 
 ```text
 Lucro Líquido por Pedido =
   Preço de Venda
-  - (CMV + Frete/Logística + Comissão da Plataforma + Taxa de Serviço SFP + Comissão de Afiliado + Taxa de Pagamento + Custo de Anúncio/Amostra)
+  - (CMV + Frete do Vendedor + Comissão da Plataforma + Taxa Fixa/Item + min(Preço * SFP%, R$ 50) + Comissão de Afiliado + Taxa de Pagamento + Custo de Anúncio/Amostra)
 
 ROAS de Equilíbrio (Break-Even ROAS) =
   Preço de Venda / (Preço de Venda - Custos Totais Antes de Anúncios)
 ```
 
-### Exemplo prático em BRL (SKU de R$ 89,90 com SFP 6%)
+### Exemplo prático em BRL (SKU de R$ 89,90 com taxa fixa R$ 6 e SFP 6%)
 
-| Componente do Pedido | Alíquota / Base | Valor (BRL) |
+| Componente do Pedido | Alíquota / Regra | Valor (BRL) |
 | :--- | :--- | :--- |
-| Preço de venda | — | R$ 89,90 |
+| Preço de venda | ≥ R$ 50 | R$ 89,90 |
 | Custo do produto (CMV) | Fixo | R$ 22,00 |
-| Frete e logística | Fixo | R$ 14,00 |
+| Frete e logística do vendedor | Fixo *(evite duplicar)* | R$ 14,00 |
 | Comissão base da plataforma | 6,0% | R$ 5,39 |
-| **Taxa de Serviço SFP** | **6,0%** | **R$ 5,39** |
+| **Taxa fixa da plataforma** | **R$ 6,00 / item** | **R$ 6,00** |
+| **Taxa de Serviço SFP** | **6,0% (teto R$ 50/item)** | **R$ 5,39** |
 | Comissão de afiliado | 12,0% | R$ 10,79 |
 | Taxa de pagamento | 3,5% | R$ 3,15 |
 | Custo de anúncios / amostras | Fixo | R$ 9,00 |
-| **Lucro líquido por pedido** | **22,4% de margem** | **R$ 20,18** |
+| **Lucro líquido por pedido** | **15,8% (margem apertada)** | **R$ 14,18** |
 
 - **Simule seus números em segundos (100% grátis, sem login)**: [Calculadora de Taxas, Taxa SFP e Lucro TikTok Shop Brasil (BRL)](https://ailingtu.com/pt/tools/tiktok-shop-profit-calculator)
 - **Entenda todos os 16 termos oficiais (incluindo Taxa SFP e Modo Foto 2027)**: [Glossário TikTok Shop Brasil (16 Termos)](https://ailingtu.com/pt/glossary#sfp-service-fee)
