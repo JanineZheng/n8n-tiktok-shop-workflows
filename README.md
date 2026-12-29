@@ -16,6 +16,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 | **4. TikTok Comment Monitor & Auto-Reply** | Verify `TIKTOK_BUSINESS_ACCOUNT_API` creator → Poll latest comments → Filter unanswered buyer questions (`price`, `link`, `size`, `shipping`, `frete`, `cupom`) → Auto-reply & like | `workflows/tiktok-comment-auto-reply-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-comment-auto-reply-workflow.json |
 | **5. Affiliate Orders & Shop Analytics Pipeline** | List authorized shops → Extract creator-scoped affiliate orders (`nextPageToken`) → Pull daily shop performance → Normalize `commissionRate / 100` for Sheets / SQL / BI | `workflows/tiktok-shop-affiliate-data-pipeline-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-shop-affiliate-data-pipeline-workflow.json |
 | **6. Spark Ads Authorization Code Automation** | Verify creator → List published shop posts (`platformPostId`) → Generate Spark Ads `authCode` (`7/30/60/365` days) → Check `authCodeStatus` & UTC+0 expiry → Auto-extend active codes before expiry | `workflows/tiktok-spark-ads-auth-code-workflow.json` · https://ailingtu.com/templates/n8n/tiktok-spark-ads-auth-code-workflow.json |
+| **7. Offline Store Multi-Location POI & Spark Ads Publisher** | Verify `TIKTOK_BUSINESS_ACCOUNT_API` branch account → Live POI lookup (`location/search`) → Check `privacyLevelOptions` → Schedule geo-tagged store photo/video (`locationInfo`) → Verify status & optional Spark Ads `authCode` | `workflows/tiktok-offline-store-poi-publishing-workflow.json` |
 
 ## Quickstart (3 Steps)
 
@@ -35,11 +36,13 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 - `POST /openapi/creatorPost/create` & `GET /openapi/creatorPost/detail` — Schedule TikTok Shop commerce videos or 1–15 image photo posts (`MULTI_PHOTO_ONE_ANCHOR`) and poll final status
 - `GET /openapi/tiktok/comment/pageList`, `POST /openapi/tiktok/comment/reply/create`, `POST /openapi/tiktok/comment/like` — Read, auto-reply, and moderate TikTok Business video comments
 - `POST /openapi/tiktokshop/creatorAccount/affiliateOrders/search` & `GET /openapi/tiktokshop/analytics/getShopPerformance` — Build custom TikTok Shop affiliate & shop data pipelines
+- `GET /openapi/tiktok/creatorAccount/location/search` & `GET /openapi/tiktok/creatorAccount/publishConfig` — Query live TikTok Business POI location tags (`locationInfo`) and `privacyLevelOptions` for multi-branch offline store publishing
 - `POST /openapi/tiktok/sparkAds/authorize/setting`, `GET /openapi/tiktok/sparkAds/authorize/status` & `POST /openapi/tiktok/sparkAds/authorize/extend` — Automate Spark Ads authorization code generation, status checks, and proactive renewal
 
 ## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.16.0)
 
 - **English**: [TikTok Shop Affiliate Data Pipeline & Spark Ads Code Workflow (OpenAPI 3.1 + n8n)](docs/en-affiliate-spark-ads-pipeline.md)
+- **English (Offline Stores & Local POI)**: [Automating Multi-Location TikTok POI Posts & Spark Ads for Offline Stores (OpenAPI v1.16.0 + n8n)](docs/en-offline-store-poi-spark-ads-automation.md)
 - **English (2027 US Photo Mode)**: [2027 US TikTok Shop Photo Mode Automation: 1–15 Image Shoppable Carousels (OpenAPI 3.1 + n8n)](docs/en-us-tiktok-shop-photo-mode-2027.md)
 - **Português (Brasil · Taxa SFP + Modo Foto 2027)**: [Taxa de Serviço SFP no TikTok Shop Brasil + Modo Foto 2027 (1–15 Imagens, OpenAPI v1.15.0)](docs/pt-br-taxa-sfp-modo-foto-2027.md)
 - **Português (Brasil)**: [Pipeline de Pedidos de Afiliados e Códigos Spark Ads no TikTok Shop Brasil (OpenAPI 3.1 + n8n)](docs/pt-br-affiliate-spark-ads-pipeline.md)
@@ -48,6 +51,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 
 - **Free 2027 Photo Carousel Planner & OpenAPI JSON Generator (No Login)**: [English](https://ailingtu.com/en/tools/tiktok-photo-carousel-planner) | [Português (Brasil)](https://ailingtu.com/pt/tools/tiktok-photo-carousel-planner)
 - **Free TikTok Shop Profit, SFP Fee & ROAS Calculator (US / BRL / UK)**: [English](https://ailingtu.com/en/tools/tiktok-shop-profit-calculator) | [Português (Brasil)](https://ailingtu.com/pt/tools/tiktok-shop-profit-calculator)
+- **Offline Store & Local Business Foot Traffic Solution & Playbook**: [Solution](https://ailingtu.com/en/solutions/tiktok-local-business-foot-traffic) | [POI Traffic Playbook](https://ailingtu.com/en/guides/tiktok-offline-store-poi-traffic-playbook) | [Português (Brasil)](https://ailingtu.com/pt/solutions/tiktok-local-business-foot-traffic)
 - **2027 US Photo Mode Playbook & Photo vs. Video Decision Matrix**: [Strategy](https://ailingtu.com/en/guides/tiktok-shop-us-photo-mode-2027-strategy) | [Photo vs. Video](https://ailingtu.com/en/guides/tiktok-shop-photo-mode-vs-video-2027)
 - **Verified OpenAPI v1.15.0 cURL Cheat Sheet (GitHub Gist)**: https://gist.github.com/JanineZheng/fe4ff77b829329a5d6b7576fab4ed7b4
 - **n8n Automation Blueprint**: [English](https://ailingtu.com/en/guides/n8n-tiktok-shop-automation-blueprint) | [Português (Brasil)](https://ailingtu.com/pt/guides/n8n-tiktok-shop-automation-blueprint)

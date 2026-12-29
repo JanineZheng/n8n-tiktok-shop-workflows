@@ -1,0 +1,196 @@
+{
+  "name": "LINGTU AI — Multi-Location Offline Store TikTok POI & Spark Ads Workflow (OpenAPI v1.16.0)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## LINGTU AI — Offline Store & Local Business TikTok POI Publisher (OpenAPI v1.16.0)\n\n**Built for:** Restaurants, cafes, salons, retail chains, and showrooms driving local foot traffic across multiple branches.\n\n**Verified Contract Rules (v1.16.0):**\n1. Use `authSource=TIKTOK_BUSINESS_ACCOUNT_API` (TikTok Shop accounts cannot use Business POI location search).\n2. `GET /openapi/tiktok/creatorAccount/location/search` returns up to 20 live POI tags with no caching — submit **both** `locationId` and `locationName` together in `locationInfo`.\n3. For `TIKTOK_BUSINESS` accounts: **Photo posts require `privacyLevel`** (from `publishConfig.privacyLevelOptions`), whereas **Video posts do NOT accept `privacyLevel`**.\n4. Scheduled posts (`scheduledAt` + `scheduledTz`) publish automatically — **do not call `/openapi/creatorPost/submit`**.\n5. All eligible plans consume **0 publishing credits** (Basic US$10/mo 20 req/min+).\n\nDocs: https://ailingtu.com/en/solutions/tiktok-local-business-foot-traffic\nLocation API: https://ailingtu.com/en/openapi/publishing/tiktok-business-locations",
+        "height": 380,
+        "width": 560
+      },
+      "id": "lingtu-note-poi",
+      "name": "Offline Store POI Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -260]
+    },
+    {
+      "parameters": {},
+      "id": "lingtu-trigger-poi",
+      "name": "Manual Trigger (Replace with Store Sheet / Schedule)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 220]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "poi-creator-id", "name": "creatorId", "value": "REPLACE_WITH_TIKTOK_BUSINESS_CREATOR_ID", "type": "string" },
+            { "id": "poi-search-query", "name": "searchQuery", "value": "SoHo New York", "type": "string" },
+            { "id": "poi-primary-file-id", "name": "primaryFileId", "value": "591", "type": "string" },
+            { "id": "poi-second-file-id", "name": "secondFileId", "value": "592", "type": "string" },
+            { "id": "poi-post-title", "name": "postTitle", "value": "Weekend matcha tasting at our SoHo flagship — walk-ins welcome until 9 PM #nyc #soho #matcha", "type": "string" },
+            { "id": "poi-scheduled-at", "name": "scheduledAt", "value": "={{ Date.now() + 3600 * 1000 * 4 }}", "type": "number" },
+            { "id": "poi-scheduled-tz", "name": "scheduledTz", "value": "America/New_York", "type": "string" },
+            { "id": "poi-spark-days", "name": "authorizationDays", "value": 30, "type": "number" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "lingtu-inputs-poi",
+      "name": "Set Branch & POI Inputs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [420, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/creatorAccount/pageList",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "pageSize", "value": "20" },
+            { "name": "pageNumber", "value": "1" },
+            { "name": "valid", "value": "true" },
+            { "name": "authSource", "value": "TIKTOK_BUSINESS_ACCOUNT_API" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "lingtu-poi-list-accounts",
+      "name": "1. Verify Authorized Business Accounts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/tiktok/creatorAccount/location/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "creatorId", "value": "={{ $('Set Branch & POI Inputs').item.json.creatorId }}" },
+            { "name": "searchQuery", "value": "={{ $('Set Branch & POI Inputs').item.json.searchQuery }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "lingtu-poi-search-location",
+      "name": "2. Search Live Store POI Location",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/tiktok/creatorAccount/publishConfig",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "creatorId", "value": "={{ $('Set Branch & POI Inputs').item.json.creatorId }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "lingtu-poi-creator-info",
+      "name": "3. Fetch Live privacyLevelOptions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ailingtu.com/openapi/creatorPost/create",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"businessId\": \"{{ $('Set Branch & POI Inputs').item.json.primaryFileId }}\",\n  \"businessType\": \"FILE\",\n  \"creatorId\": \"{{ $('Set Branch & POI Inputs').item.json.creatorId }}\",\n  \"title\": \"{{ $('Set Branch & POI Inputs').item.json.postTitle }}\",\n  \"platform\": \"TIKTOK_BUSINESS\",\n  \"mediaType\": \"PHOTO\",\n  \"scheduledAt\": {{ $('Set Branch & POI Inputs').item.json.scheduledAt }},\n  \"scheduledTz\": \"{{ $('Set Branch & POI Inputs').item.json.scheduledTz }}\",\n  \"tiktokBusinessPhoto\": {\n    \"businessIds\": [\n      {{ Number($('Set Branch & POI Inputs').item.json.primaryFileId) }},\n      {{ Number($('Set Branch & POI Inputs').item.json.secondFileId) }}\n    ],\n    \"privacyLevel\": \"{{ ($('3. Fetch Live privacyLevelOptions').item.json.data?.privacyLevelOptions || ['PUBLIC_TO_EVERYONE'])[0] }}\",\n    \"photoCoverIndex\": 0,\n    \"autoAddMusic\": false,\n    \"disableComment\": false,\n    \"brandContentToggle\": false,\n    \"brandOrganicToggle\": false,\n    \"locationInfo\": {\n      \"locationId\": \"{{ $('2. Search Live Store POI Location').item.json.data.locations[0].locationId }}\",\n      \"locationName\": \"{{ $('2. Search Live Store POI Location').item.json.data.locations[0].locationName }}\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "lingtu-poi-create-post",
+      "name": "4. Schedule Geo-Tagged Store Photo Carousel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1460, 220]
+    },
+    {
+      "parameters": { "amount": 20, "unit": "seconds" },
+      "id": "lingtu-poi-wait",
+      "name": "5. Wait 20s Before Verification",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1720, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.ailingtu.com/openapi/creatorPost/detail",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "postId", "value": "={{ $('4. Schedule Geo-Tagged Store Photo Carousel').item.json.data.postId }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "lingtu-poi-verify-post",
+      "name": "6. Verify Scheduled Post Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1960, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.ailingtu.com/openapi/tiktok/sparkAds/authorize/setting",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"creatorId\": \"{{ $('Set Branch & POI Inputs').item.json.creatorId }}\",\n  \"itemId\": \"{{ $('6. Verify Scheduled Post Status').item.json.data.platformPostId }}\",\n  \"isAdPromotable\": true,\n  \"authorizationDays\": {{ $('Set Branch & POI Inputs').item.json.authorizationDays }}\n}",
+        "options": {}
+      },
+      "id": "lingtu-poi-spark-ads",
+      "name": "7. Optional: Generate Spark Ads Code (After Live)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "disabled": true,
+      "position": [2220, 220]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Replace with Store Sheet / Schedule)": { "main": [[{ "node": "Set Branch & POI Inputs", "type": "main", "index": 0 }]] },
+    "Set Branch & POI Inputs": { "main": [[{ "node": "1. Verify Authorized Business Accounts", "type": "main", "index": 0 }]] },
+    "1. Verify Authorized Business Accounts": { "main": [[{ "node": "2. Search Live Store POI Location", "type": "main", "index": 0 }]] },
+    "2. Search Live Store POI Location": { "main": [[{ "node": "3. Fetch Live privacyLevelOptions", "type": "main", "index": 0 }]] },
+    "3. Fetch Live privacyLevelOptions": { "main": [[{ "node": "4. Schedule Geo-Tagged Store Photo Carousel", "type": "main", "index": 0 }]] },
+    "4. Schedule Geo-Tagged Store Photo Carousel": { "main": [[{ "node": "5. Wait 20s Before Verification", "type": "main", "index": 0 }]] },
+    "5. Wait 20s Before Verification": { "main": [[{ "node": "6. Verify Scheduled Post Status", "type": "main", "index": 0 }]] },
+    "6. Verify Scheduled Post Status": { "main": [[{ "node": "7. Optional: Generate Spark Ads Code (After Live)", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateSource": "https://ailingtu.com/en/solutions/tiktok-local-business-foot-traffic",
+    "openApiVersion": "1.16.0"
+  },
+  "tags": [
+    { "name": "LINGTU AI" },
+    { "name": "TikTok Business" },
+    { "name": "Offline Store POI" },
+    { "name": "Spark Ads" }
+  ]
+}
