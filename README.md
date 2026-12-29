@@ -1,6 +1,8 @@
 # n8n TikTok Shop Automation Workflows (Official API via LINGTU AI)
 
-Official, production-ready n8n workflow templates for multi-account **TikTok Shop** commerce video & **1–15 image photo carousel** scheduling, **AI copywriting & compliance guardrails (Google Sheets + OpenAI + Slack)**, **TikTok video comment auto-reply**, **Spark Ads authorization codes**, and **affiliate order & shop analytics pipelines** using **LINGTU AI OpenAPI 3.1 (v1.15.0)** — zero browser scraping, zero device farms, and **0 publishing credits**.
+Official, production-ready n8n workflow templates for multi-account **TikTok Shop** commerce video & **1–15 image photo carousel** scheduling, **AI copywriting & compliance guardrails (Google Sheets + OpenAI + Slack)**, **TikTok video comment auto-reply**, **Spark Ads authorization codes**, and **affiliate order & shop analytics pipelines** using **LINGTU AI OpenAPI 3.1 (v1.16.0 · 54 endpoints)** — zero browser scraping, zero device farms, and **0 publishing credits**.
+
+> **Install the Official AI Coding Agent Skill (`skills.sh`)**: `npx skills add ailingtu/lingtu-skills --skill lingtu-openapi-guide` · [Skill Guide](https://ailingtu.com/en/openapi/skill) | [skills.sh](https://www.skills.sh/ailingtu/lingtu-skills/lingtu-openapi-guide)
 
 **Português (Brasil):** Templates oficiais de automação n8n para **TikTok Shop Brasil** e **Europa (13 países incl. Portugal)** via OpenAPI 3.1 da LINGTU AI — agendamento em lote de vídeos com carrinho e carrosséis de 1–15 fotos no fuso `America/Sao_Paulo`, geração de legendas com IA + Google Sheets + Slack, resposta automática a comentários e pipeline de pedidos de afiliados com **0 créditos para publicar**.
 
@@ -24,9 +26,10 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
    - Header Name: `x-api-key`
    - Header Value: `<YOUR_LINGTU_API_KEY>` *(never commit keys to git or expose them client-side)*
 
-## Verified OpenAPI v1.15.0 Endpoints Covered (53 Total Endpoints · 22 Global Markets)
+## Verified OpenAPI v1.16.0 Endpoints Covered (54 Total Endpoints · 22 Global Markets)
 
-- `GET /openapi/creatorAccount/pageList` & `GET /openapi/creatorAccount/authorizeStatus` *(v1.15.0)* — List authorized TikTok Shop & TikTok Business creator accounts and poll concurrent Business OAuth `state` tokens directly
+- `GET /openapi/creatorAccount/pageList` & `GET /openapi/creatorAccount/authorizeStatus` — List authorized TikTok Shop & TikTok Business creator accounts and poll concurrent OAuth `state` tokens directly
+- `POST /openapi/tiktokshop/creatorAccount/product/searchOpenCollaborationProducts` *(new in v1.16.0)* — Cursor-paginated open collaboration affiliate product search by category, commission rate range, sales price range, and title keywords
 - `GET /openapi/tiktokshop/creatorAccount/product/listByShop` & `POST /openapi/tiktokshop/creatorAccount/product/addToShowcase` — Query shop products & sync creator showcases (1–20 SKUs by ID or product link)
 - `POST /openapi/file/presign` → `PUT` → `POST /openapi/file/confirm` — Hash-deduplicated presigned media uploads
 - `POST /openapi/creatorPost/create` & `GET /openapi/creatorPost/detail` — Schedule TikTok Shop commerce videos or 1–15 image photo posts (`MULTI_PHOTO_ONE_ANCHOR`) and poll final status
@@ -34,7 +37,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 - `POST /openapi/tiktokshop/creatorAccount/affiliateOrders/search` & `GET /openapi/tiktokshop/analytics/getShopPerformance` — Build custom TikTok Shop affiliate & shop data pipelines
 - `POST /openapi/tiktok/sparkAds/authorize/setting`, `GET /openapi/tiktok/sparkAds/authorize/status` & `POST /openapi/tiktok/sparkAds/authorize/extend` — Automate Spark Ads authorization code generation, status checks, and proactive renewal
 
-## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.15.0)
+## Verified Engineering Guides (Contract-Tested Against OpenAPI v1.16.0)
 
 - **English**: [TikTok Shop Affiliate Data Pipeline & Spark Ads Code Workflow (OpenAPI 3.1 + n8n)](docs/en-affiliate-spark-ads-pipeline.md)
 - **English (2027 US Photo Mode)**: [2027 US TikTok Shop Photo Mode Automation: 1–15 Image Shoppable Carousels (OpenAPI 3.1 + n8n)](docs/en-us-tiktok-shop-photo-mode-2027.md)

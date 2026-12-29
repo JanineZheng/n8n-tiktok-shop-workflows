@@ -1,6 +1,6 @@
 ---
 name: lingtu-ai-openapi
-version: "1.15.0"
+version: "1.16.0"
 description: Integrate LINGTU AI OpenAPI 3.1 (https://api.ailingtu.com) to automate TikTok Shop creator authorization, shop/affiliate product lookup, presigned media upload, commerce video and 1-15 image photo-post batch scheduling, Spark Ads authorization codes, comment management, and TikTok Shop performance analytics.
 homepage: https://ailingtu.com/en/openapi
 ---
@@ -12,7 +12,7 @@ Use this skill when building automations, backend services, or AI Agent workflow
 ## 1. Prerequisites & Authentication
 
 - **Base URL**: `https://api.ailingtu.com`
-- **OpenAPI Spec Version**: `1.15.0` (OpenAPI 3.1 · 53 documented endpoints)
+- **OpenAPI Spec Version**: `1.16.0` (OpenAPI 3.1 · 54 documented endpoints)
 - **Authentication Header**: `x-api-key: <YOUR_API_KEY>` (server-side only)
 - **Key Management**: Generate or rotate keys at `https://app.ailingtu.com/manage/api-keys`.
 - **Security Rule**: Store the key in a server-side environment variable such as `LINGTU_API_KEY`. Never expose `x-api-key` in browser bundles, client-side JavaScript, logs, or public repositories.
@@ -47,7 +47,7 @@ Never guess undocumented request fields, enum values, or idempotency guarantees.
    - Concise index: `https://ailingtu.com/llms.txt`
    - Full context: `https://ailingtu.com/llms-full.txt`
 
-## 3. Core Endpoint Map (OpenAPI 1.15.0 · 53 Endpoints)
+## 3. Core Endpoint Map (OpenAPI 1.16.0 · 54 Endpoints)
 
 ### Creator Authorization & Account Management
 - `GET /openapi/tiktokshop/creatorAccount/authorizeUrl` (`createTikTokShopAuthorizationUrl`) — Generate a TikTok Shop creator authorization URL by `oauthRegion` (returns `state`):
@@ -56,8 +56,8 @@ Never guess undocumented request fields, enum values, or idempotency guarantees.
   - Asia-Pacific: `jp_local`, `jp_cross`, `th_local`, `th_cross`, `my_local`, `my_cross`, `id_local`, `id_cross`, `sg_local`, `sg_cross`, `vn_local`, `vn_cross`, `ph_local`, `ph_cross`
 - `GET /openapi/tiktok/creatorAccount/authorizeUrl` (`createTikTokBusinessAuthorizationUrl`) — Generate a TikTok Business authorization URL (returns `state`).
 - `GET /openapi/creatorAccount/authorizeStatus` (`getCreatorAccountAuthorizeStatus`, **Business-only**) — Poll concurrent creator OAuth authorization status by `state` (1–128 chars; unknown/expired/other-company states return `EXPIRED` with HTTP `200` and `code: 0`).
-- `GET /openapi/creatorAccount/pageList` (`listCreatorAccounts`) — List authorized creator accounts (filter by `authSource`, inspect `valid`, `creatorId`, `permissions`).
-- `POST /openapi/creatorAccount/sync` (`syncCreatorAccount`) — Sync creator profile and authorization state.
+- `GET /openapi/creatorAccount/pageList` (`listCreatorAccounts`) — List authorized creator accounts (filter by `authSource`, `onlyManaged`, inspect `valid`, `creatorId`, `permissions`).
+- `POST /openapi/creatorAccount/sync` (`syncCreatorAccount`) — Sync creator profile only; does not change authorization state or trigger reauthorization.
 - `POST /openapi/creatorAccount/setTags` (`setCreatorAccountTags`) — Organize creator accounts with tags.
 - `POST /openapi/creatorAccount/revoke` (`revokeCreatorAccount`) — Revoke creator authorization.
 
@@ -69,6 +69,7 @@ Never guess undocumented request fields, enum values, or idempotency guarantees.
 - `GET /openapi/tiktokshop/creatorAccount/product/listByShowcase` (`listTikTokShowcaseProducts`) — List products already in a creator's showcase.
 - `GET /openapi/tiktokshop/creatorAccount/product/listBySelection` (`listTikTokShopSelectionProducts`) — Search affiliate products for a creator.
 - `GET /openapi/tiktokshop/creatorAccount/product/listOpenCollaborationProducts` (`listOpenCollaborationProducts`) — Look up open collaboration products by product IDs.
+- `POST /openapi/tiktokshop/creatorAccount/product/searchOpenCollaborationProducts` (`searchOpenCollaborationProducts`) — Search open collaboration products by category, commission rate, sales price and title keywords with cursor pagination.
 - `POST /openapi/tiktokshop/creatorAccount/product/addToShowcase` (`addTikTokShowcaseProducts`) — Add products to a creator showcase.
 - `POST /openapi/tiktokshop/creatorAccount/product/removeFromShowcase` (`removeTikTokShowcaseProducts`) — Remove products from a creator showcase.
 - `POST /openapi/tiktokshop/creatorAccount/product/moveToTopInShowcase` (`moveTikTokShowcaseProductsToTop`) — Move showcase products to the top.
@@ -149,7 +150,7 @@ Never guess undocumented request fields, enum values, or idempotency guarantees.
 
 ### Recipe F: Sync Creator Showcases (Vitrine) & Attach Product Anchors
 1. Confirm the TikTok Shop creator holds `creator.showcase.write` and `creator.video.write` scopes (plus `LIVE_STREAM_PERMISSION` and `SELF_SALE_PERMISSION` for commerce videos).
-2. Discover SKUs via `GET /openapi/tiktokshop/creatorAccount/product/listByShop` (`addedStatus`: `ADDABLE`/`ADDED`/`REJECTED`), `listBySelection`, `listOpenCollaborationProducts`, or `POST /openapi/tiktokshop/product/search`.
+2. Discover SKUs via `GET /openapi/tiktokshop/creatorAccount/product/listByShop` (`addedStatus`: `ADDABLE`/`ADDED`/`REJECTED`), `listBySelection`, `listOpenCollaborationProducts`, `searchOpenCollaborationProducts`, or `POST /openapi/tiktokshop/product/search`.
 3. Add 1–20 SKUs by `PRODUCT_ID` or a single URL by `PRODUCT_LINK` via `POST /openapi/tiktokshop/creatorAccount/product/addToShowcase` (`addTikTokShowcaseProducts`). Always inspect `data.errors` even when `code === 0`.
 4. Pin campaign SKUs via `POST /openapi/tiktokshop/creatorAccount/product/moveToTopInShowcase` or clean out-of-stock items via `POST /openapi/tiktokshop/creatorAccount/product/removeFromShowcase` (`16015001` = already removed; `16015027` = retryable), then pass `source: "SHOWCASE"` or `"SHOP"` in `createCreatorPost` (anchor title ≤ 30 chars) for either shoppable videos or `MULTI_PHOTO_ONE_ANCHOR` 1–15 image photo carousels.
 
@@ -165,6 +166,9 @@ Never guess undocumented request fields, enum values, or idempotency guarantees.
 ## 6. Support & Documentation Links
 
 - Interactive Trilingual Docs: `https://ailingtu.com/en/openapi` | `https://ailingtu.com/pt/openapi` | `https://ailingtu.com/openapi`
+- AI Skill introduction: `https://ailingtu.com/openapi/skill`
+- Install via skills.sh: `npx skills add ailingtu/lingtu-skills --skill lingtu-openapi-guide` · page: `https://www.skills.sh/ailingtu/lingtu-skills/lingtu-openapi-guide`
+- Public Agent Skill source (lingtu-openapi-guide): `https://github.com/ailingtu/lingtu-skills/tree/main/packages/openapi-guide`
 - Official Importable n8n Workflow JSONs: `https://ailingtu.com/templates/n8n/ai-tiktok-shop-sheets-publisher-workflow.json` | `https://ailingtu.com/templates/n8n/tiktok-shop-bulk-video-workflow.json` | `https://ailingtu.com/templates/n8n/tiktok-shop-photo-carousel-workflow.json` | `https://ailingtu.com/templates/n8n/tiktok-comment-auto-reply-workflow.json` | `https://ailingtu.com/templates/n8n/tiktok-shop-affiliate-data-pipeline-workflow.json` | `https://ailingtu.com/templates/n8n/tiktok-spark-ads-auth-code-workflow.json`
 - Open-Source n8n Templates Repository (GitHub): `https://github.com/JanineZheng/n8n-tiktok-shop-workflows`
 - OpenAPI Changelog: `https://ailingtu.com/en/openapi/changelog`
