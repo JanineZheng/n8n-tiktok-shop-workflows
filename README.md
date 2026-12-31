@@ -65,3 +65,7 @@ Official, production-ready n8n workflow templates for multi-account **TikTok Sho
 - **AI Coding Agent Skill (`SKILL.md`)**: https://ailingtu.com/SKILL.md
 - **Official API Compliance & Trust Center**: https://ailingtu.com/en/trust
 - **International Support (EN / PT-BR)**: janine@link2.cn | [WhatsApp](https://wa.me/8618373193854)
+
+- **2027 US TikTok Shop Photo Mode Carousels Engineering Guide (Hashnode)**: [Automating 1–15 Image Carousels with OpenAPI 3.1 & n8n](https://lingtuai.hashnode.dev/automating-2027-us-tiktok-shop-photo-mode-carousels-at-scale-with-openapi-3-1-n8n)
+- **Multi-Location Brick-and-Mortar TikTok POI Engineering Guide (Hashnode)**: [Automating Store POI Campaigns with OpenAPI 3.1](https://lingtuai.hashnode.dev/automating-multi-location-brick-and-mortar-tiktok-poi-campaigns-with-openapi-3-1)
+- **TikTok Shop Brazil 2027 Fees & R$50 Pricing Cliff Guide**: [Português (Brasil)](https://ailingtu.com/pt/guides/tiktok-shop-brazil-2027-fees-and-pricing-trap) | [English](https://ailingtu.com/en/guides/tiktok-shop-brazil-2027-fees-and-pricing-trap) | [Free Profit Calculator](https://ailingtu.com/pt/tools/tiktok-shop-profit-calculator)
